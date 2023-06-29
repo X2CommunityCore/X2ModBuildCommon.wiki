@@ -185,3 +185,17 @@ The cooking pipeline was developed with WOTC in mind. It technically works with 
 While it's possible to override a package at runtime by providing one with the the same name, it's not possible to cook such package right now due to X2MBC bug ([#76](https://github.com/X2CommunityCore/X2ModBuildCommon/issues/76)).
 
 If you attempt to, the cooked package will be exactly the same as the game one.
+
+
+## `Shipping texture updated for DLC; this is not allowed (Texture2D TextureLibrary_Asphault.Textures.AsphaltSmoothA_DIF)`
+
+If the cooker crashes with this error, make sure your WOTC SDK's CookedPCConsole Junction points to the WOTC game's CookedPCConsole.
+
+You can check it by opening a Command Prompt, navigating to your `SDK\XComGame`, run `dir` and check the path contained in the square brackets:
+```
+SDK\XComGame> dir
+
+>> 2021-04-06  18:06    <JUNCTION>     CookedPCConsole ['**\XCOM 2\XCom2-WarOfTheChosen\XComGame\CookedPCConsole']
+```
+
+If it points to the vanilla game's `**\XCOM 2\XComGame\CookedPCConsole` instead of WOTC's `**\XCOM 2\XCom2-WarOfTheChosen\XComGame\CookedPCConsole` you need to remake it.
